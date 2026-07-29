@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import StudentCarousel from "@/components/StudentCarousel";
 import Features from "@/components/Features";
-import Courses from "@/components/Courses";
 import Pricing from "@/components/Pricing";
 import Stats from "@/components/Stats";
 import AboutUs from "@/components/AboutUs";
@@ -24,7 +23,6 @@ const Index = () => (
     <Hero />
     <StudentCarousel />
     <Features />
-    <Courses />
     <Pricing />
     <Stats />
     <AboutUs />

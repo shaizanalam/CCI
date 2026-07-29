@@ -9,7 +9,7 @@ const Footer = () => {
   const quickLinks = [
     { label: "Home", href: "#home" },
     { label: "Why Choose Us", href: "#features" },
-    { label: "Our Courses", href: "#courses" },
+    { label: "Our Courses", href: "#pricing" },
     { label: "Campus", href: "#campus" },
     { label: "Contact Us", href: "#contact" },
   ];

@@ -63,12 +63,12 @@ const Hero = () => {
 
           <div className="flex flex-wrap gap-4 mb-10">
             <button
-              onClick={() => scrollTo("#courses")}
+              onClick={() => scrollTo("#pricing")}
               className="inline-flex items-center gap-2 bg-gold text-primary-foreground px-8 py-3.5 rounded-full font-semibold text-base shadow-lg hover:bg-gold-light hover:-translate-y-0.5 transition-all duration-300"
               style={{ boxShadow: "0 8px 24px hsl(38 55% 50% / 0.4)" }}
             >
               <BookOpen className="w-4 h-4" />
-              Explore Courses
+              Explore Programs
             </button>
             <button
               onClick={() => scrollTo("#contact")}

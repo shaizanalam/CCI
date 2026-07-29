@@ -7,7 +7,7 @@ import logo from "@/assets/logo.png";
 const navLinks = [
   { label: "Home", href: "#home" },
   { label: "Why Us", href: "#features" },
-  { label: "Courses", href: "#courses" },
+  { label: "Courses", href: "#pricing" },
   { label: "Fee Structure", href: "#pricing" },
   { label: "Campus", href: "#campus" },
   { label: "Gallery", href: "/gallery", isRoute: true },
