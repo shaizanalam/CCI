@@ -3,7 +3,7 @@ import { GraduationCap, Award, User, Briefcase, Quote } from "lucide-react";
 import saurabhImage from "@/assets/WhatsApp Image 2026-04-27 at 14.24.31.jpeg";
 
 const AboutUs = () => (
-  <section id="about" className="py-12 sm:py-16 md:py-24 bg-cream relative overflow-hidden">
+  <section id="about" className="py-12 sm:py-16 md:py-24 bg-background relative overflow-hidden">
     {/* Decorative background */}
     <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-gold/5 blur-[100px] pointer-events-none" />
     <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-primary/5 blur-[100px] pointer-events-none" />

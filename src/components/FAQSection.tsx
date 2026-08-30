@@ -49,7 +49,7 @@ const FAQSection = () => {
   };
 
   return (
-    <section id="faq" className="py-14 sm:py-20 md:py-28 bg-cream/60 relative overflow-hidden">
+    <section id="faq" className="py-14 sm:py-20 md:py-28 bg-background relative overflow-hidden">
       {/* Decorative Orbs */}
       <div className="absolute top-0 right-0 w-80 h-80 rounded-full bg-gold/5 blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
