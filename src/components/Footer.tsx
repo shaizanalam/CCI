@@ -23,6 +23,7 @@ const Footer = () => {
     { label: "Why Choose Us", href: "#features" },
     { label: "Our Programs", href: "#programs" },
     { label: "Campus", href: "#campus" },
+    { label: "FAQs", href: "#faq" },
     { label: "Contact Us", href: "#contact" },
   ];
 

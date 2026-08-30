@@ -82,19 +82,19 @@ const Hero = () => {
             Raipur's Most Trusted Institute
           </motion.div>
 
-          <h2 className="font-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-black text-primary-foreground leading-[1.15] mb-6">
-            Excel in Your<br />
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-black text-primary-foreground leading-[1.15] mb-6">
+            Best Coaching in Raipur for<br />
             <motion.em
               className="text-gold-light italic inline-block"
               animate={{ textShadow: ["0 0 8px hsl(38 65% 63% / 0.2)", "0 0 20px hsl(38 65% 63% / 0.5)", "0 0 8px hsl(38 65% 63% / 0.2)"] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             >
-              Academic Journey
+              Academic Excellence
             </motion.em>
-          </h2>
+          </h1>
 
-          <p className="text-primary-foreground/70 text-base sm:text-lg max-w-[500px] mb-8 leading-relaxed">
-            Personalized coaching for competitive exams and academic subjects — guided by expert faculty, proven results, and a state-of-the-art learning environment in Raipur.
+          <p className="text-primary-foreground/70 text-base sm:text-lg max-w-[520px] mb-8 leading-relaxed">
+            Searching for premier coaching near you in Raipur? Chhattisgarh Coaching Institute delivers personalized coaching for NEET, JEE, Class 1–12 & Commerce — guided by expert faculty, small batches, and a proven 98% success rate at Mathpurena.
           </p>
 
           <div className="flex flex-wrap gap-4 mb-10">

@@ -26,7 +26,7 @@ const Header = () => {
       setScrolled(window.scrollY > 60);
 
       // Track active section
-      const sections = ["home", "features", "programs", "campus", "contact"];
+      const sections = ["home", "features", "programs", "campus", "faq", "contact"];
       for (const section of sections.reverse()) {
         const el = document.getElementById(section);
         if (el && el.getBoundingClientRect().top <= 150) {
