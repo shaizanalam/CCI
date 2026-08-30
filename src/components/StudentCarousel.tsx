@@ -227,23 +227,40 @@ const class12Students = [
 const StudentCard = ({ 
   student, 
   isHovered,
-  showSubjectMarks = true
+  showSubjectMarks = true,
+  rank
 }: { 
   student: typeof class10Students[0]; 
   isHovered: boolean;
   showSubjectMarks?: boolean;
+  rank?: number;
 }) => {
+  const getBadgeColor = (r?: number) => {
+    if (r === 1) return "from-yellow-400 to-amber-500";
+    if (r === 2) return "from-gray-300 to-gray-400";
+    if (r === 3) return "from-amber-600 to-orange-700";
+    return "from-gold to-yellow-600";
+  };
+
   return (
     <motion.div
-      className="relative bg-background rounded-2xl border border-border/50 p-4 min-w-[280px] max-w-[320px]"
+      className="relative bg-background rounded-2xl border border-border/50 p-4 min-w-[280px] max-w-[320px] overflow-hidden"
       whileHover={{ 
-        scale: 1.05
+        scale: 1.04,
+        boxShadow: "0 16px 48px rgba(15, 36, 68, 0.15)",
       }}
       transition={{ duration: 0.3, ease: "easeOut" }}
     >
+      {/* Top gradient accent */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-gold to-primary" />
+
       {/* Achievement Badge */}
-      <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-br from-gold to-yellow-600 rounded-full flex items-center justify-center shadow-lg">
-        <Trophy className="w-4 h-4 text-white" />
+      <div className={`absolute -top-1 -right-1 w-9 h-9 bg-gradient-to-br ${getBadgeColor(rank)} rounded-full flex items-center justify-center shadow-lg z-10 border-2 border-background`}>
+        {rank && rank <= 3 ? (
+          <span className="text-white text-xs font-black">#{rank}</span>
+        ) : (
+          <Trophy className="w-4 h-4 text-white" />
+        )}
       </div>
 
       {/* Student Image */}
@@ -252,7 +269,7 @@ const StudentCard = ({
           <img
             src={student.image_url}
             alt={student.name}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
             loading="lazy"
           />
         </div>
@@ -264,7 +281,7 @@ const StudentCard = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/20 to-gold/20 pointer-events-none"
+              className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/15 to-gold/15 pointer-events-none"
             />
           )}
         </AnimatePresence>
@@ -279,7 +296,7 @@ const StudentCard = ({
         {/* Percentage Display */}
         <div className="flex items-center justify-center gap-2 mb-3">
           <Star className="w-4 h-4 text-gold" />
-          <span className="text-2xl font-black text-primary">
+          <span className="text-2xl font-black bg-gradient-to-r from-primary to-gold bg-clip-text text-transparent">
             {student.percentage}%
           </span>
         </div>
@@ -287,17 +304,17 @@ const StudentCard = ({
         {/* Subject Marks Grid */}
         {showSubjectMarks && (
           <div className="grid grid-cols-3 gap-2 text-xs">
-            <div className="bg-primary/5 rounded-lg p-2 text-center">
-              <div className="font-semibold text-primary">Maths</div>
-              <div className="text-muted-foreground">{student.maths_marks}</div>
+            <div className="bg-primary/[0.04] rounded-lg p-2 text-center border border-primary/[0.06]">
+              <div className="font-bold text-primary text-[10px] uppercase tracking-wider">Maths</div>
+              <div className="text-foreground font-semibold text-sm mt-0.5">{student.maths_marks}</div>
             </div>
-            <div className="bg-primary/5 rounded-lg p-2 text-center">
-              <div className="font-semibold text-primary">Science</div>
-              <div className="text-muted-foreground">{student.science_marks}</div>
+            <div className="bg-primary/[0.04] rounded-lg p-2 text-center border border-primary/[0.06]">
+              <div className="font-bold text-primary text-[10px] uppercase tracking-wider">Science</div>
+              <div className="text-foreground font-semibold text-sm mt-0.5">{student.science_marks}</div>
             </div>
-            <div className="bg-primary/5 rounded-lg p-2 text-center">
-              <div className="font-semibold text-primary">SST</div>
-              <div className="text-muted-foreground">{student.sst_marks}</div>
+            <div className="bg-primary/[0.04] rounded-lg p-2 text-center border border-primary/[0.06]">
+              <div className="font-bold text-primary text-[10px] uppercase tracking-wider">SST</div>
+              <div className="text-foreground font-semibold text-sm mt-0.5">{student.sst_marks}</div>
             </div>
           </div>
         )}
@@ -385,6 +402,7 @@ const StudentCarouselSection = ({
                   student={student} 
                   isHovered={hoveredCard === student.percentage}
                   showSubjectMarks={showSubjectMarks}
+                  rank={index < students.length ? index + 1 : undefined}
                 />
               </div>
             ))}
