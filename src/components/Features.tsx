@@ -53,7 +53,7 @@ const parentFeatures = [
 ];
 
 const Features = () => (
-  <section id="features" className="py-24 bg-cream">
+  <section id="features" className="py-24 bg-background relative">
     <div className="container px-4 mx-auto">
       <div className="text-center max-w-3xl mx-auto mb-16">
         <div className="inline-flex items-center gap-2 bg-navy/10 text-navy px-4 py-1.5 rounded-full text-sm font-semibold mb-4">
