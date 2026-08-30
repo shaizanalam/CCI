@@ -1,0 +1,97 @@
+import { motion } from "framer-motion";
+import { Star, Quote } from "lucide-react";
+
+const testimonials = [
+  {
+    name: "Ravi Sharma",
+    role: "Parent of Class 10th Student",
+    text: "Enrolling my daughter in CCI was the best decision. The personal attention she received helped her overcome her fear of Mathematics, and she scored 95% in her boards!",
+    rating: 5,
+  },
+  {
+    name: "Sneha Verma",
+    role: "NEET Aspirant",
+    text: "The faculty here is incredible. They don't just teach the syllabus, they teach you how to think. The mock tests were exactly what I needed to build my confidence.",
+    rating: 5,
+  },
+  {
+    name: "Amit Patel",
+    role: "Class 12th Board Topper",
+    text: "Saurabh Sir's guidance was a game-changer for me. The study materials are crisp, and the doubt-clearing sessions are extremely helpful.",
+    rating: 5,
+  },
+];
+
+const Testimonials = () => {
+  return (
+    <section id="testimonials" className="py-24 bg-navy relative overflow-hidden">
+      {/* Decorative Gradients */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-gold/5 blur-[120px] rounded-full pointer-events-none" />
+
+      <div className="container px-4 mx-auto relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 bg-gold/15 text-gold-light px-4 py-1.5 rounded-full text-sm font-semibold mb-4"
+          >
+            <Star className="w-4 h-4" />
+            Student & Parent Reviews
+          </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="font-heading text-3xl md:text-5xl font-bold text-primary-foreground mb-6"
+          >
+            Don't Just Take Our <span className="text-gold-light italic">Word For It</span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="text-primary-foreground/70 text-lg"
+          >
+            Hear from the students who have achieved their dreams and the parents who trusted us with their children's future.
+          </motion.p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {testimonials.map((testimonial, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="bg-navy-light/40 border border-primary-foreground/10 p-8 rounded-2xl relative group hover:bg-navy-light transition-colors"
+            >
+              <Quote className="absolute top-6 right-6 w-8 h-8 text-primary-foreground/5 group-hover:text-gold/20 transition-colors" />
+              
+              <div className="flex gap-1 mb-6">
+                {[...Array(testimonial.rating)].map((_, idx) => (
+                  <Star key={idx} className="w-4 h-4 fill-gold text-gold" />
+                ))}
+              </div>
+              
+              <p className="text-primary-foreground/80 leading-relaxed mb-8 relative z-10 italic">
+                "{testimonial.text}"
+              </p>
+              
+              <div className="mt-auto">
+                <h4 className="font-bold text-primary-foreground text-lg mb-1">{testimonial.name}</h4>
+                <p className="text-gold-light text-sm">{testimonial.role}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Testimonials;

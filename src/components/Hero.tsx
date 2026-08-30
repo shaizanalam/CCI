@@ -10,9 +10,9 @@ const courseItems = [
 ];
 
 const heroStats = [
-  { value: "500+", label: "Students Trained" },
-  { value: "98%", label: "Success Rate" },
-  { value: "10+", label: "Years of Excellence" },
+  { value: "500+", label: "Students Guided" },
+  { value: "10+", label: "Years Experience" },
+  { value: "Expert", label: "Faculty Team" },
 ];
 
 const Hero = () => {
@@ -82,31 +82,32 @@ const Hero = () => {
             Raipur's Most Trusted Institute
           </motion.div>
 
-          <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-black text-primary-foreground leading-[1.15] mb-6">
-            Best Coaching in Raipur for<br />
+          <h1 className="font-heading text-4xl sm:text-5xl lg:text-[3.5rem] font-black text-primary-foreground leading-[1.15] mb-6 tracking-tight">
+            NEET • JEE • BOARDS<br />
             <motion.em
-              className="text-gold-light italic inline-block"
+              className="text-gold-light italic inline-block mt-2"
               animate={{ textShadow: ["0 0 8px hsl(38 65% 63% / 0.2)", "0 0 20px hsl(38 65% 63% / 0.5)", "0 0 8px hsl(38 65% 63% / 0.2)"] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             >
-              Academic Excellence
+              COACHING IN RAIPUR
             </motion.em>
           </h1>
 
           <p className="text-primary-foreground/70 text-base sm:text-lg max-w-[520px] mb-8 leading-relaxed">
-            Searching for premier coaching near you in Raipur? Chhattisgarh Coaching Institute delivers personalized coaching for NEET, JEE, Class 1–12 & Commerce — guided by expert faculty, small batches, and a proven 98% success rate at Mathpurena.
+            <strong className="text-white font-medium block mb-2">Learn Better. Prepare Smarter. Achieve More.</strong>
+            Personalized coaching, expert faculty and structured test preparation for Classes 1–12, NEET, JEE and competitive examinations.
           </p>
 
           <div className="flex flex-wrap gap-4 mb-10">
             <motion.button
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => scrollTo("#programs")}
+              onClick={() => scrollTo("#courses")}
               className="inline-flex items-center gap-2 bg-gold text-primary-foreground px-8 py-3.5 rounded-full font-semibold text-base shadow-lg hover:bg-gold-light transition-colors duration-300"
               style={{ boxShadow: "0 8px 30px hsl(38 55% 50% / 0.45)" }}
             >
               <BookOpen className="w-4 h-4" />
-              Explore Programs
+              Explore Courses
             </motion.button>
             <motion.button
               whileHover={{ scale: 1.03, y: -2 }}
@@ -115,7 +116,7 @@ const Hero = () => {
               className="inline-flex items-center gap-2 border-2 border-primary-foreground/30 text-primary-foreground px-7 py-3.5 rounded-full font-semibold text-base hover:bg-primary-foreground/10 hover:border-primary-foreground/50 transition-all duration-300"
             >
               <Phone className="w-4 h-4" />
-              Talk to Us
+              Book Free Counselling
             </motion.button>
           </div>
 

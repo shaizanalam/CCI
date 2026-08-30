@@ -418,25 +418,74 @@ const StudentCarouselSection = ({
 
 const StudentCarousel = () => {
   return (
-    <>
-      {/* Class 10th Results */}
-      <StudentCarouselSection
-        students={class10Students}
-        tag="Class 10th Results"
-        title="Class 10th Stars"
-        subtitle="Celebrating the outstanding academic achievements of our Class 10th students"
-        showSubjectMarks={true}
-      />
+    <section id="results" className="py-24 bg-background relative overflow-hidden">
+      {/* Decorative Background */}
+      <div className="absolute inset-0 bg-gold/5 blur-[120px] rounded-full pointer-events-none -top-40 -left-40 w-[800px] h-[800px]" />
       
-      {/* Class 12th Results */}
-      <StudentCarouselSection
-        students={class12Students}
-        tag="Class 12th Results"
-        title="Class 12th Stars"
-        subtitle="Celebrating the outstanding academic achievements of our Class 12th students"
-        showSubjectMarks={false}
-      />
-    </>
+      <div className="container px-4 mx-auto relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 bg-gold/15 text-gold-dark px-4 py-1.5 rounded-full text-sm font-semibold mb-4"
+          >
+            <Trophy className="w-4 h-4" />
+            Hall of Achievement
+          </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="font-heading text-3xl md:text-5xl font-bold text-primary mb-6"
+          >
+            Proven Track Record of <span className="text-gold italic">Excellence</span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="text-foreground/70 text-lg"
+          >
+            Our students consistently secure top ranks in board exams and competitive entrance tests. Your success story starts here.
+          </motion.p>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-12">
+        {/* Class 10th Results */}
+        <StudentCarouselSection
+          students={class10Students}
+          tag="Class 10th Results"
+          title="Class 10th Toppers"
+          subtitle=""
+          showSubjectMarks={true}
+        />
+        
+        {/* Class 12th Results */}
+        <StudentCarouselSection
+          students={class12Students}
+          tag="Class 12th Results"
+          title="Class 12th Toppers"
+          subtitle=""
+          showSubjectMarks={false}
+        />
+      </div>
+      
+      <div className="container mx-auto text-center mt-12 relative z-10">
+        <button
+          onClick={() => {
+            const el = document.getElementById("contact");
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          }}
+          className="inline-flex items-center gap-2 bg-transparent text-primary border-2 border-primary/20 px-8 py-3 rounded-full font-semibold hover:bg-primary/5 hover:border-primary/40 transition-all duration-300"
+        >
+          View All Results <Award className="w-4 h-4" />
+        </button>
+      </div>
+    </section>
   );
 };
 

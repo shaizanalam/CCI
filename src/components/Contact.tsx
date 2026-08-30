@@ -37,7 +37,7 @@ const contactItems = [
 ];
 
 const Contact = () => {
-  const [form, setForm] = useState({ name: "", phone: "", email: "", course: "", message: "" });
+  const [form, setForm] = useState({ name: "", phone: "", course: "" });
   const [hasConsent, setHasConsent] = useState(false);
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
@@ -57,7 +57,7 @@ const Contact = () => {
     }
 
     const whatsappNumber = "919131860077"; // your WhatsApp number
-    const whatsappMessage = `New Inquiry:\nName: ${form.name || "-"}\nPhone: ${form.phone || "-"}\nEmail: ${form.email || "-"}\nCourse: ${form.course || "-"}\nMessage: ${form.message || "-"}`;
+    const whatsappMessage = `New Inquiry:\nName: ${form.name || "-"}\nPhone: ${form.phone || "-"}\nCourse: ${form.course || "-"}`;
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
     const newWindow = window.open(url, "_blank");
@@ -65,7 +65,7 @@ const Contact = () => {
       window.location.href = url;
     }
 
-    setForm({ name: "", phone: "", email: "", course: "", message: "" });
+    setForm({ name: "", phone: "", course: "" });
     setHasConsent(false);
   };
 
@@ -200,21 +200,7 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="relative">
-                <label className="block text-primary-foreground/60 text-xs font-semibold tracking-wide mb-1.5">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  required
-                  value={form.email}
-                  onFocus={() => setFocusedField("email")}
-                  onBlur={() => setFocusedField(null)}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="your@email.com"
-                  className={inputClass}
-                />
-              </div>
+
 
               <div className="relative">
                 <label className="block text-primary-foreground/60 text-xs font-semibold tracking-wide mb-1.5">
@@ -252,21 +238,7 @@ const Contact = () => {
                 </select>
               </div>
 
-              <div className="relative">
-                <label className="block text-primary-foreground/60 text-xs font-semibold tracking-wide mb-1.5">
-                  Your Message
-                </label>
-                <textarea
-                  required
-                  rows={4}
-                  value={form.message}
-                  onFocus={() => setFocusedField("message")}
-                  onBlur={() => setFocusedField(null)}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  placeholder="Tell us about your requirements, preferred batch timing, etc."
-                  className={`${inputClass} resize-y min-h-[100px]`}
-                />
-              </div>
+
 
               <div className="relative rounded-xl border border-primary-foreground/10 bg-primary-foreground/[0.03] p-3 sm:p-4">
                 <label className="flex items-start gap-3 cursor-pointer">
@@ -299,7 +271,7 @@ const Contact = () => {
                 style={hasConsent ? { boxShadow: "0 8px 24px hsl(38 55% 50% / 0.4)" } : {}}
               >
                 <Send className="w-4 h-4" />
-                Send Message
+                Get Course Details
               </motion.button>
             </form>
           </motion.div>

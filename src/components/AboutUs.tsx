@@ -70,7 +70,7 @@ const AboutUs = () => (
               <div className="relative mb-6 pl-4 border-l-2 border-gold/30">
                 <Quote className="absolute -top-1 -left-3 w-5 h-5 text-gold/30 bg-background" />
                 <p className="text-muted-foreground text-base leading-relaxed italic">
-                  A visionary educator committed to excellence in education and holistic student development, transforming young minds into future leaders.
+                  "My mission is to provide not just education, but the right direction. We don't just teach subjects; we build careers, shape futures, and turn aspirations into reality."
                 </p>
               </div>
 

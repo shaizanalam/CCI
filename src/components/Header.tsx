@@ -6,11 +6,11 @@ import logo from "@/assets/logo.png";
 
 const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Why Us", href: "#features" },
-  { label: "Our Programs", href: "#programs" },
+  { label: "Courses", href: "#courses" },
+  { label: "Results", href: "#results" },
+  { label: "Faculty", href: "#faculty" },
   { label: "Campus", href: "#campus" },
-  { label: "Gallery", href: "/gallery", isRoute: true },
-  { label: "Download App", href: "/download-app", isRoute: true },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -30,7 +30,7 @@ const Header = () => {
           setScrolled(window.scrollY > 60);
 
           // Track active section
-          const sections = ["home", "features", "programs", "campus", "faq", "contact"];
+          const sections = ["home", "courses", "results", "features", "faculty", "campus", "testimonials", "faq", "contact"];
           for (const section of sections.reverse()) {
             const el = document.getElementById(section);
             if (el && el.getBoundingClientRect().top <= 150) {
@@ -128,7 +128,7 @@ const Header = () => {
             className="ml-3 bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-navy-light transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5"
             style={{ boxShadow: "0 4px 16px hsl(215 65% 16% / 0.3)" }}
           >
-            Enroll Now
+            Book Counselling
           </button>
         </nav>
 
@@ -178,7 +178,7 @@ const Header = () => {
                 }}
                 className="bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold mt-3 shadow-lg"
               >
-                Enroll Now
+                Book Counselling
               </motion.button>
             </div>
           </motion.nav>

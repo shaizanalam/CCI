@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 
 const AppDownload = () => {
   useEffect(() => {
-    document.getElementById('year')!.textContent = new Date().getFullYear();
+    document.getElementById('year')!.textContent = new Date().getFullYear().toString();
     document.getElementById('last-updated-date')!.textContent = new Date().toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
   }, []);
 

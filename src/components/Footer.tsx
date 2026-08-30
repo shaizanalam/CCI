@@ -20,10 +20,9 @@ const Footer = () => {
 
   const quickLinks = [
     { label: "Home", href: "#home" },
-    { label: "Why Choose Us", href: "#features" },
-    { label: "Our Programs", href: "#programs" },
+    { label: "Courses", href: "#courses" },
+    { label: "Results", href: "#results" },
     { label: "Campus", href: "#campus" },
-    { label: "FAQs", href: "#faq" },
     { label: "Contact Us", href: "#contact" },
   ];
 
@@ -74,7 +73,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-primary-foreground/45 text-sm leading-relaxed mb-5">
-              Providing quality education and coaching services in Raipur, Chhattisgarh. Committed to helping students achieve their academic goals.
+              Premier coaching institute in Mathpurena, Raipur for NEET, JEE, and Board Exam preparation. Learn better, prepare smarter, achieve more.
             </p>
             <div className="flex gap-2">
               {socialLinks.map((social) => (
@@ -123,7 +122,7 @@ const Footer = () => {
               {courseLinks.map((course) => (
                 <li key={course}>
                   <button
-                    onClick={() => scrollTo("#programs")}
+                    onClick={() => scrollTo("#courses")}
                     className="text-primary-foreground/45 text-sm hover:text-gold hover:pl-1.5 transition-all duration-300"
                   >
                     {course}
