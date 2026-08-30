@@ -22,20 +22,29 @@ const Header = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 60);
+    let ticking = false;
 
-      // Track active section
-      const sections = ["home", "features", "programs", "campus", "faq", "contact"];
-      for (const section of sections.reverse()) {
-        const el = document.getElementById(section);
-        if (el && el.getBoundingClientRect().top <= 150) {
-          setActiveSection(`#${section}`);
-          break;
-        }
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setScrolled(window.scrollY > 60);
+
+          // Track active section
+          const sections = ["home", "features", "programs", "campus", "faq", "contact"];
+          for (const section of sections.reverse()) {
+            const el = document.getElementById(section);
+            if (el && el.getBoundingClientRect().top <= 150) {
+              setActiveSection(`#${section}`);
+              break;
+            }
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
-    window.addEventListener("scroll", onScroll);
+
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 

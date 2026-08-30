@@ -271,6 +271,7 @@ const StudentCard = ({
             alt={student.name}
             className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
             loading="lazy"
+            decoding="async"
           />
         </div>
         
@@ -388,7 +389,9 @@ const StudentCarouselSection = ({
               },
             }}
             style={{
-              width: `${duplicatedStudents.length * 312}px`, // Ensure container width
+              width: `${duplicatedStudents.length * 312}px`,
+              willChange: "transform",
+              transform: "translateZ(0)",
             }}
           >
             {duplicatedStudents.map((student, index) => (
