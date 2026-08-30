@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 
@@ -10,6 +11,15 @@ const AppDownload = () => {
 
   return (
     <div className="min-h-screen" style={{ background: '#f8f6f1', color: '#1b2430', fontFamily: 'Inter, system-ui, sans-serif' }}>
+      <Helmet>
+        <title>Download CCI LearnHub App | Chhattisgarh Coaching Institute Android APK</title>
+        <meta name="description" content="Download the official CCI LearnHub Android app for direct access to live coaching classes, study materials, mock tests, and performance tracking." />
+        <link rel="canonical" href="https://chhattisgarhcoachinginstitute.com/download-app" />
+        <meta property="og:title" content="Download CCI LearnHub App | Chhattisgarh Coaching Institute" />
+        <meta property="og:description" content="Access live classes, study materials, and tests from Chhattisgarh Coaching Institute on your Android device." />
+        <meta property="og:url" content="https://chhattisgarhcoachinginstitute.com/download-app" />
+        <meta property="og:type" content="website" />
+      </Helmet>
       <Header />
 
       {/* Hero */}
