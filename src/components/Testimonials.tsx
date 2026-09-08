@@ -3,21 +3,21 @@ import { Star, Quote } from "lucide-react";
 
 const testimonials = [
   {
-    name: "Ravi Sharma",
+    name: "Surendra Kumar Sahu",
     role: "Parent of Class 10th Student",
-    text: "Enrolling my daughter in CCI was the best decision. The personal attention she received helped her overcome her fear of Mathematics, and she scored 95% in her boards!",
+    text: "Excellent coaching institute with very hardworking and supportive teachers. The way concepts are explained makes learning easy and interesting. Regular tests, doubt sessions, and motivation from teachers (especially saurabh sir) help students improve day by day. Truly one of the best institutes in Raipur.",
     rating: 5,
   },
   {
-    name: "Sneha Verma",
-    role: "NEET Aspirant",
-    text: "The faculty here is incredible. They don't just teach the syllabus, they teach you how to think. The mock tests were exactly what I needed to build my confidence.",
+    name: "Mamta sinha",
+    role: "Parent of Class 10th Student",
+    text: "This coaching institute is excellent for students aiming for academic success. The teachers are highly knowledgeable, supportive, and simplify complex topics easily. They provide personal attention to every student and clear doubts without any delay. The study environment here is highly motivating and disciplined. I highly recommend this institute to anyone looking to build a strong career and score top marks.",
     rating: 5,
   },
   {
-    name: "Amit Patel",
-    role: "Class 12th Board Topper",
-    text: "Saurabh Sir's guidance was a game-changer for me. The study materials are crisp, and the doubt-clearing sessions are extremely helpful.",
+    name: "Arohi Jha",
+    role: "Class 11th maths student",
+    text: "Great learning experience! The teachers are friendly, and the classes are well-organized for better understanding.",
     rating: 5,
   },
 ];
@@ -77,17 +77,17 @@ const Testimonials = () => {
               className="bg-navy-light/40 border border-primary-foreground/10 p-8 rounded-2xl relative group hover:bg-navy-light transition-colors"
             >
               <Quote className="absolute top-6 right-6 w-8 h-8 text-primary-foreground/5 group-hover:text-gold/20 transition-colors" />
-              
+
               <div className="flex gap-1 mb-6">
                 {[...Array(testimonial.rating)].map((_, idx) => (
                   <Star key={idx} className="w-4 h-4 fill-gold text-gold" />
                 ))}
               </div>
-              
+
               <p className="text-primary-foreground/80 leading-relaxed mb-8 relative z-10 italic">
                 "{testimonial.text}"
               </p>
-              
+
               <div className="mt-auto">
                 <h4 className="font-bold text-primary-foreground text-lg mb-1">{testimonial.name}</h4>
                 <p className="text-gold-light text-sm">{testimonial.role}</p>

@@ -32,7 +32,7 @@ const contactItems = [
   {
     icon: Clock,
     title: "Working Hours",
-    content: "Monday – Saturday: 8:00 AM – 8:00 PM\nSunday: 10:00 AM – 4:00 PM",
+    content: "Monday – Saturday: 2:00 PM – 9:00 PM\nSunday: 12:00 AM – 9:00 PM",
   },
 ];
 
