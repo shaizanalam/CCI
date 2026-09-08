@@ -1,17 +1,89 @@
 import { motion } from "framer-motion";
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
+import saraImage from "@/assets/sara.jpeg";
+import aaliyaImage from "@/assets/aaliya.jpeg";
+import ayaanImage from "@/assets/Ayan.jpeg";
+import shaizanImage from "@/assets/shaizan.jpeg";
 
-const testimonials = [
+interface Testimonial {
+  name: string;
+  role: string;
+  text: string;
+  rating: number;
+  image?: string;
+  badge?: string;
+}
+
+const testimonials: Testimonial[] = [
   {
-    name: "Surendra Kumar Sahu",
-    role: "Parent of Class 10th Student",
-    text: "Excellent coaching institute with very hardworking and supportive teachers. The way concepts are explained makes learning easy and interesting. Regular tests, doubt sessions, and motivation from teachers (especially saurabh sir) help students improve day by day. Truly one of the best institutes in Raipur.",
+    name: "Sara Shireen",
+    role: "Class 10th Topper (98%)",
+    text: "Outstanding academic institution for covering high school basics with adequate resources and lots of practice!",
+    rating: 5,
+    image: saraImage,
+    badge: "Rank 1 • 98%",
+  },
+  {
+    name: "Madiha Girach",
+    role: "Class 10th CBSE (94%)",
+    text: "Best coaching institute ever ❤️ I recommend it to everyone From my experience...",
+    rating: 5,
+    badge: "94% Scorer",
+  },
+  {
+    name: "Aaliya",
+    role: "Class 10th Topper (92%)",
+    text: "This institute is really nice. Teachers are also very nice and helpful. The given test series helps us alot to improve ourselves in studies.",
+    rating: 5,
+    image: aaliyaImage,
+    badge: "Rank 2 • 92%",
+  },
+  {
+    name: "Amima Khatun",
+    role: "Class 10th CBSE Topper (91.2%)",
+    text: "It's the best coaching....you never gonna find a coaching like this..in one word just AWESOME 🔥",
+    rating: 5,
+    badge: "91.2% • 10th CBSE",
+  },
+  {
+    name: "Saniya Bano",
+    role: "Class 12th CBSE Commerce (91%)",
+    text: "Awesome nd Very calm Teacher are there so comfortable",
+    rating: 5,
+    badge: "91% • 12th Commerce",
+  },
+  {
+    name: "Ayaan Sheikh",
+    role: "Class 10th CBSE (91%)",
+    text: "Good experience. Nice study environment for students. Teachers are highly knowledgeable, supportive and always clear doubts.",
+    rating: 5,
+    image: ayaanImage,
+    badge: "91% • 10th CBSE",
+  },
+  {
+    name: "Shaizan Alam",
+    role: "Class 10th Scorer (88%)",
+    text: "This coaching center provides a very supportive and motivating environment. The teachers are highly qualified and always ready to help. The study material is up-to-date, and the test series really helped me track my progress. Highly recommend for anyone preparing seriously!👍🏻📚",
+    rating: 5,
+    image: shaizanImage,
+    badge: "88% Scorer",
+  },
+  {
+    name: "Anushka Yadav",
+    role: "Class 10th Student",
+    text: "The curriculum is very well-structured and organized, making it easy to follow and understand. The study material provided is thorough and covers all the necessary topics in-depth, which is extremely helpful for exams and tests.",
     rating: 5,
   },
   {
     name: "Mamta sinha",
     role: "Parent of Class 10th Student",
     text: "This coaching institute is excellent for students aiming for academic success. The teachers are highly knowledgeable, supportive, and simplify complex topics easily. They provide personal attention to every student and clear doubts without any delay. The study environment here is highly motivating and disciplined. I highly recommend this institute to anyone looking to build a strong career and score top marks.",
+    rating: 5,
+  },
+  {
+    name: "Ayushi Sahu",
+    role: "Student",
+    text: "Found really helpful it is definitely recommended!",
     rating: 5,
   },
   {
@@ -66,31 +138,56 @@ const Testimonials = () => {
           </motion.p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {testimonials.map((testimonial, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="bg-navy-light/40 border border-primary-foreground/10 p-8 rounded-2xl relative group hover:bg-navy-light transition-colors"
+              transition={{ delay: (i % 3) * 0.1 }}
+              className={`p-7 rounded-2xl relative group transition-all duration-300 flex flex-col justify-between ${
+                testimonial.badge
+                  ? "bg-navy-light/60 border border-gold/30 shadow-[0_0_24px_rgba(212,175,55,0.08)] hover:border-gold/60"
+                  : "bg-navy-light/40 border border-primary-foreground/10 hover:border-gold/30"
+              } hover:bg-navy-light`}
             >
-              <Quote className="absolute top-6 right-6 w-8 h-8 text-primary-foreground/5 group-hover:text-gold/20 transition-colors" />
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-5 flex-wrap">
+                  <div className="flex items-center gap-1">
+                    {[...Array(testimonial.rating)].map((_, idx) => (
+                      <Star key={idx} className="w-4 h-4 fill-gold text-gold" />
+                    ))}
+                    <span className="text-xs text-primary-foreground/50 ml-1.5 font-medium">Google Review</span>
+                  </div>
+                  {testimonial.badge && (
+                    <span className="inline-flex items-center gap-1 bg-gold/15 text-gold border border-gold/30 px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                      🏆 {testimonial.badge}
+                    </span>
+                  )}
+                </div>
 
-              <div className="flex gap-1 mb-6">
-                {[...Array(testimonial.rating)].map((_, idx) => (
-                  <Star key={idx} className="w-4 h-4 fill-gold text-gold" />
-                ))}
+                <p className="text-primary-foreground/85 leading-relaxed mb-6 italic text-sm md:text-base">
+                  "{testimonial.text}"
+                </p>
               </div>
 
-              <p className="text-primary-foreground/80 leading-relaxed mb-8 relative z-10 italic">
-                "{testimonial.text}"
-              </p>
-
-              <div className="mt-auto">
-                <h4 className="font-bold text-primary-foreground text-lg mb-1">{testimonial.name}</h4>
-                <p className="text-gold-light text-sm">{testimonial.role}</p>
+              <div className="mt-auto pt-4 border-t border-primary-foreground/10 flex items-center gap-3">
+                {testimonial.image ? (
+                  <img
+                    src={testimonial.image}
+                    alt={testimonial.name}
+                    className="w-11 h-11 rounded-full object-cover border-2 border-gold/40 shadow-sm shrink-0"
+                  />
+                ) : (
+                  <div className="w-11 h-11 rounded-full bg-gradient-to-br from-gold/30 to-navy-light border border-gold/40 flex items-center justify-center text-gold font-bold text-base shadow-sm shrink-0">
+                    {testimonial.name.charAt(0)}
+                  </div>
+                )}
+                <div>
+                  <h4 className="font-bold text-primary-foreground text-base mb-0.5">{testimonial.name}</h4>
+                  <p className="text-gold-light text-xs font-medium">{testimonial.role}</p>
+                </div>
               </div>
             </motion.div>
           ))}

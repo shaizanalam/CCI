@@ -66,7 +66,7 @@ const class10Students = [
   },
   {
     id: 5,
-    name: "Shaizan",
+    name: "Shaizan Alam",
     percentage: 88,
     maths_marks: 88,
     science_marks: 86,
@@ -214,7 +214,7 @@ const class12Students = [
   },
   {
     id: 20,
-    name: "Ayaan",
+    name: "Ayaan Sheikh",
     percentage: 72,
     maths_marks: 70,
     science_marks: 73,
