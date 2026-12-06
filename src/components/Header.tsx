@@ -1,16 +1,14 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
 const navLinks = [
   { label: "Home", href: "#home" },
   { label: "Courses", href: "#courses" },
   { label: "Results", href: "#results" },
-  { label: "Faculty", href: "#faculty" },
-  { label: "Campus", href: "#campus" },
   { label: "About", href: "#about" },
+  { label: "Campus", href: "#campus" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -27,13 +25,12 @@ const Header = () => {
     const onScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          setScrolled(window.scrollY > 60);
+          setScrolled(window.scrollY > 40);
 
-          // Track active section
-          const sections = ["home", "courses", "results", "features", "faculty", "campus", "testimonials", "faq", "contact"];
+          const sections = ["home", "courses", "results", "features", "about", "campus", "testimonials", "faq", "contact"];
           for (const section of sections.reverse()) {
             const el = document.getElementById(section);
-            if (el && el.getBoundingClientRect().top <= 150) {
+            if (el && el.getBoundingClientRect().top <= 140) {
               setActiveSection(`#${section}`);
               break;
             }
@@ -48,142 +45,125 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClick = (href: string, isRoute?: boolean) => {
+  const handleClick = (href: string) => {
     setMenuOpen(false);
-    if (isRoute) {
-      navigate(href);
-    } else {
-      if (location.pathname !== "/") {
-        navigate("/");
-        setTimeout(() => {
-          document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 100);
-      } else {
+    if (location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
         document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      }, 100);
+    } else {
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
   return (
     <header
-      className={`sticky top-0 w-full z-50 transition-all duration-500 ${
+      className={`sticky top-0 w-full z-50 border-b transition-colors duration-200 ${
         scrolled
-          ? "bg-background/80 backdrop-blur-xl shadow-lg border-b border-border/30 py-0"
-          : "bg-background border-b border-border/50 py-1"
+          ? "bg-card/80 backdrop-blur-[20px] backdrop-saturate-[180%] border-border shadow-[0_1px_2px_rgba(31,27,22,0.04)]"
+          : "bg-card/95 border-border/70"
       }`}
     >
-      <div className="section-container flex items-center justify-between h-[72px]">
-        <a href="#home" onClick={() => handleClick("#home")} className="flex items-center gap-3 group">
-          <div className="relative">
-            <img
-              src={logo}
-              alt="Chhattisgarh Coaching Centre Logo"
-              className="w-12 h-12 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-105"
-              loading="lazy"
-            />
-            {/* Subtle glow ring */}
-            <div className="absolute -inset-1 rounded-full bg-gold/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-sm" />
-          </div>
+      <div className="section-container flex items-center justify-between h-16">
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            handleClick("#home");
+          }}
+          className="flex items-center gap-3"
+        >
+          <img
+            src={logo}
+            alt="Chhattisgarh Coaching Institute Logo"
+            className="w-10 h-10 object-contain"
+          />
           <div>
-            <h1 className="font-heading text-base sm:text-lg font-bold text-primary leading-tight">
+            <span className="font-heading text-base sm:text-lg font-medium text-foreground leading-tight block">
               Chhattisgarh Coaching Institute
-            </h1>
-            <p className="text-[10px] text-gold font-semibold tracking-[0.15em] uppercase -mt-0.5">
-              An Art  of  making Genius
-            </p>
+            </span>
+            <span className="text-xs text-muted-foreground block">
+              An Art of making Genius
+            </span>
           </div>
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-0.5">
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
           {navLinks.map((link) => {
-            const isActive = !link.isRoute && activeSection === link.href;
+            const isActive = activeSection === link.href;
             return (
               <button
                 key={link.label}
-                onClick={() => handleClick(link.href, link.isRoute)}
-                className={`relative text-sm font-medium px-3.5 py-2 rounded-lg transition-all duration-300 ${
+                type="button"
+                onClick={() => handleClick(link.href)}
+                className={`text-sm font-medium px-3 py-2 rounded-lg transition-colors duration-150 ${
                   isActive
-                    ? "text-primary bg-primary/[0.06]"
-                    : "text-foreground/75 hover:text-primary hover:bg-primary/[0.04]"
+                    ? "text-primary bg-muted"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                 }`}
               >
                 {link.label}
-                {/* Active indicator dot */}
-                {isActive && (
-                  <motion.div
-                    layoutId="activeNav"
-                    className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gold"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                  />
-                )}
               </button>
             );
           })}
           <button
+            type="button"
             onClick={() => {
               sessionStorage.removeItem("selectedCourse");
               handleClick("#contact");
             }}
-            className="ml-3 bg-primary text-primary-foreground px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-navy-light transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5"
-            style={{ boxShadow: "0 4px 16px hsl(215 65% 16% / 0.3)" }}
+            className="ml-3 bg-primary text-primary-foreground px-4 h-9 rounded-lg font-medium text-sm hover:bg-navy-light active:scale-[0.98] transition-colors duration-150"
           >
-            Book Counselling
+            Book counselling
           </button>
         </nav>
 
         {/* Mobile Toggle */}
         <button
-          className="lg:hidden text-primary p-2 rounded-lg hover:bg-primary/5 transition-colors"
+          type="button"
+          className="lg:hidden text-foreground p-2.5 rounded-lg hover:bg-muted transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
           onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
         >
-          {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          {menuOpen ? <X className="w-5 h-5" strokeWidth={1.5} /> : <Menu className="w-5 h-5" strokeWidth={1.5} />}
         </button>
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden bg-background/95 backdrop-blur-xl border-t border-border/30 shadow-xl overflow-hidden"
+      {menuOpen && (
+        <nav
+          className="lg:hidden bg-card border-t border-border px-4 py-4 space-y-1"
+          aria-label="Mobile"
+        >
+          {navLinks.map((link) => (
+            <button
+              key={link.label}
+              type="button"
+              onClick={() => handleClick(link.href)}
+              className={`w-full text-left font-medium text-sm py-3 px-4 rounded-lg transition-colors min-h-[44px] ${
+                activeSection === link.href
+                  ? "bg-muted text-primary"
+                  : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+              }`}
+            >
+              {link.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => {
+              sessionStorage.removeItem("selectedCourse");
+              handleClick("#contact");
+            }}
+            className="w-full bg-primary text-primary-foreground py-3 px-4 rounded-lg font-medium text-sm mt-2 min-h-[44px] hover:bg-navy-light transition-colors"
           >
-            <div className="flex flex-col items-center py-6 gap-1">
-              {navLinks.map((link, i) => (
-                <motion.button
-                  key={link.label}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  onClick={() => handleClick(link.href, link.isRoute)}
-                  className={`font-medium text-base py-2.5 px-6 rounded-xl transition-all duration-300 w-[80%] text-center ${
-                    !link.isRoute && activeSection === link.href
-                      ? "bg-primary/[0.06] text-primary"
-                      : "text-foreground/75 hover:bg-primary/[0.04]"
-                  }`}
-                >
-                  {link.label}
-                </motion.button>
-              ))}
-              <motion.button
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                onClick={() => {
-                  sessionStorage.removeItem("selectedCourse");
-                  handleClick("#contact");
-                }}
-                className="bg-primary text-primary-foreground px-8 py-3 rounded-full font-semibold mt-3 shadow-lg"
-              >
-                Book Counselling
-              </motion.button>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+            Book counselling
+          </button>
+        </nav>
+      )}
     </header>
   );
 };

@@ -4,53 +4,53 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 220 10% 17%;
+    --background: 39 33% 95%;
+    --foreground: 33 17% 10%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 10% 17%;
+    --card: 40 60% 98%;
+    --card-foreground: 33 17% 10%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 10% 17%;
+    --popover: 40 60% 98%;
+    --popover-foreground: 33 17% 10%;
 
     --primary: 215 65% 16%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 38 55% 50%;
+    --secondary: 38 55% 45%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 36 50% 96%;
-    --muted-foreground: 220 8% 46%;
+    --muted: 37 31% 91%;
+    --muted-foreground: 33 12% 35%;
 
-    --accent: 38 55% 50%;
+    --accent: 38 55% 45%;
     --accent-foreground: 215 65% 16%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 215 20% 90%;
-    --input: 215 20% 90%;
+    --border: 33 16% 86%;
+    --input: 33 16% 86%;
     --ring: 215 65% 16%;
 
     --radius: 0.75rem;
 
     /* Custom tokens */
     --navy: 215 65% 16%;
-    --navy-light: 215 50% 26%;
-    --gold: 38 55% 50%;
-    --gold-light: 38 65% 63%;
-    --cream: 36 60% 97%;
+    --navy-light: 215 50% 24%;
+    --gold: 38 55% 45%;
+    --gold-light: 38 60% 58%;
+    --cream: 39 33% 95%;
     --green: 150 45% 33%;
-    --surface: 36 50% 96%;
-    --surface-alt: 36 40% 94%;
+    --surface: 40 60% 98%;
+    --surface-alt: 37 31% 91%;
 
     --font-heading: 'Playfair Display', serif;
     --font-body: 'DM Sans', sans-serif;
 
-    --shadow-sm: 0 2px 8px rgba(15, 36, 68, 0.06);
-    --shadow-md: 0 8px 32px rgba(15, 36, 68, 0.10);
-    --shadow-lg: 0 20px 60px rgba(15, 36, 68, 0.15);
-    --shadow-xl: 0 25px 50px rgba(15, 36, 68, 0.20);
+    --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
+    --shadow-md: 0 4px 16px rgba(31, 27, 22, 0.06), 0 1px 2px rgba(31, 27, 22, 0.04);
+    --shadow-lg: 0 12px 32px rgba(31, 27, 22, 0.08), 0 2px 6px rgba(31, 27, 22, 0.04);
+    --shadow-xl: 0 20px 44px rgba(31, 27, 22, 0.10);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -76,14 +76,20 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
-    line-height: 1.7;
+    line-height: 1.65;
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   /* Selection color */
@@ -110,19 +116,23 @@
   }
 
   .section-tag {
-    @apply inline-block text-xs font-bold tracking-widest uppercase px-4 py-1.5 rounded-full mb-4;
-    background: hsl(var(--gold) / 0.1);
-    color: hsl(var(--gold));
-    border: 1px solid hsl(var(--gold) / 0.25);
+    @apply inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-md mb-4;
+    background: hsl(var(--surface-alt));
+    color: hsl(var(--muted-foreground));
+    border: 1px solid hsl(var(--border));
   }
 
   .section-title {
-    @apply font-heading text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4;
-    color: hsl(var(--navy));
+    @apply font-heading font-medium mb-4;
+    font-size: clamp(1.875rem, 3.2vw, 2.85rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: hsl(var(--foreground));
+    text-wrap: balance;
   }
 
   .section-sub {
-    @apply text-muted-foreground text-base sm:text-lg max-w-xl mb-10 leading-relaxed;
+    @apply text-muted-foreground text-base sm:text-[17px] max-w-[58ch] mb-12 leading-[1.65];
   }
 
   .section-title-underline {

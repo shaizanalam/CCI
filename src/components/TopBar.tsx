@@ -1,31 +1,37 @@
-import { Clock, MapPin, Phone, Mail, Sparkles } from "lucide-react";
+import { Clock, MapPin, Phone, Mail } from "lucide-react";
 
 const TopBar = () => (
-  <div className="bg-primary text-primary-foreground/85 text-xs py-2 hidden md:block border-b border-primary-foreground/10 overflow-hidden">
+  <div className="bg-navy text-primary-foreground/85 text-xs py-2 hidden md:block border-b border-white/10">
     <div className="section-container flex items-center justify-between gap-4">
-      <div className="flex items-center gap-5">
-        <span className="flex items-center gap-1.5 hover:text-gold-light transition-colors duration-300">
-          <Clock className="w-3 h-3 text-gold" />
-          Mon–Sat: 8AM–8PM | Sun: 10AM–4PM
+      <div className="flex items-center gap-4">
+        <span className="flex items-center gap-1.5 tabular-nums">
+          <Clock className="w-3.5 h-3.5 text-gold-light" strokeWidth={1.5} />
+          Mon–Sat: 8:00 AM–8:00 PM · Sun: 10:00 AM–4:00 PM
         </span>
-        <span className="w-px h-3 bg-primary-foreground/20" />
-        <span className="flex items-center gap-1.5 hover:text-gold-light transition-colors duration-300">
-          <MapPin className="w-3 h-3 text-gold" />
-          Sai Ssimran City, Raipur, CG 492013
+        <span className="w-px h-3 bg-white/15" aria-hidden="true" />
+        <span className="flex items-center gap-1.5">
+          <MapPin className="w-3.5 h-3.5 text-gold-light" strokeWidth={1.5} />
+          Sai Ssimran City, Mathpurena, Raipur
         </span>
       </div>
-      <div className="flex items-center gap-5">
-        <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/25 text-gold-light text-[10px] font-bold tracking-wider uppercase">
-          <Sparkles className="w-2.5 h-2.5" />
-          Admissions Open 2026
-        </div>
-        <span className="w-px h-3 bg-primary-foreground/20" />
-        <a href="tel:+919131860077" className="flex items-center gap-1.5 hover:text-gold-light transition-colors duration-300">
-          <Phone className="w-3 h-3 text-gold" />
+      <div className="flex items-center gap-4">
+        <span className="inline-flex items-center gap-1.5 text-primary-foreground/90 font-medium">
+          <span className="w-1.5 h-1.5 rounded-full bg-gold-light" aria-hidden="true" />
+          Admissions open · 2026–27
+        </span>
+        <span className="w-px h-3 bg-white/15" aria-hidden="true" />
+        <a
+          href="tel:+919131860077"
+          className="flex items-center gap-1.5 hover:text-white transition-colors tabular-nums"
+        >
+          <Phone className="w-3.5 h-3.5 text-gold-light" strokeWidth={1.5} />
           +91 91318 60077
         </a>
-        <a href="mailto:info@chhattisgarhcoachinginstitute.com" className="flex items-center gap-1.5 hover:text-gold-light transition-colors duration-300">
-          <Mail className="w-3 h-3 text-gold" />
+        <a
+          href="mailto:info@chhattisgarhcoachinginstitute.com"
+          className="flex items-center gap-1.5 hover:text-white transition-colors"
+        >
+          <Mail className="w-3.5 h-3.5 text-gold-light" strokeWidth={1.5} />
           info@chhattisgarhcoachinginstitute.com
         </a>
       </div>
