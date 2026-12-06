@@ -77,13 +77,13 @@ const Header = () => {
           <img
             src={logo}
             alt="Chhattisgarh Coaching Institute Logo"
-            className="w-10 h-10 object-contain"
+            className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
           />
-          <div>
-            <span className="font-heading text-base sm:text-lg font-medium text-foreground leading-tight block">
+          <div className="min-w-0">
+            <span className="font-heading text-sm sm:text-lg font-medium text-foreground leading-tight block truncate">
               Chhattisgarh Coaching Institute
             </span>
-            <span className="text-xs text-muted-foreground block">
+            <span className="text-[11px] sm:text-xs text-muted-foreground block truncate">
               An Art of making Genius
             </span>
           </div>

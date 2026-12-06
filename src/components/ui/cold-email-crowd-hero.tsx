@@ -600,18 +600,20 @@ export function ColdEmailCrowdHero({
     let nextAt = 0.6;
 
     function pick() {
+      const isMob = W < 640;
       const act = S.filter((s) => s.p).map((s) => s.p.px);
+      if (isMob && act.length >= 1) return null;
       const cx = W / 2;
-      const minGap = W < 640 ? 180 : 380;
+      const minGap = isMob ? 180 : 380;
       const ok = (p: any) => {
-        if (p.state !== "walk" || p.reached || p.t < 45) return false;
+        if (p.state !== "walk" || p.reached || p.t < 26) return false;
         const f = p.px + ((p.dir * p.speed) / 100) * W * 2.4;
         return (
-          p.px > W * 0.14 &&
-          p.px < W * 0.86 &&
+          p.px > W * 0.16 &&
+          p.px < W * 0.84 &&
           f > W * 0.1 &&
           f < W * 0.9 &&
-          Math.abs(p.px - cx) > (W < 640 ? 60 : 120) &&
+          (isMob || Math.abs(p.px - cx) > 120) &&
           act.every((a) => Math.abs(a - p.px) > minGap)
         );
       };

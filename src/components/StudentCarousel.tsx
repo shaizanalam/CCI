@@ -243,7 +243,7 @@ const StudentCard = ({
   };
 
   return (
-    <div className="relative bg-card rounded-2xl border border-border p-4 min-w-[280px] max-w-[300px] shadow-[var(--shadow-sm)] hover:border-foreground/20 transition-colors duration-200">
+    <div className="relative bg-card rounded-2xl border border-border p-3.5 sm:p-4 min-w-[248px] sm:min-w-[280px] max-w-[300px] shadow-[var(--shadow-sm)] hover:border-foreground/20 transition-colors duration-200">
       {/* Rank Badge */}
       {rank && (
         <div className="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-card/95 border border-border font-mono text-xs font-medium text-foreground tabular-nums z-10 shadow-sm">

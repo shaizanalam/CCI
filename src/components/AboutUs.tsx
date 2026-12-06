@@ -16,7 +16,7 @@ const AboutUs = () => (
         <div className="grid lg:grid-cols-12 items-stretch">
           {/* Rich Navy Portrait Panel */}
           <div className="lg:col-span-4 bg-navy p-6 sm:p-8 flex flex-col items-center justify-center border-b lg:border-b-0 lg:border-r border-white/10">
-            <div className="w-full max-w-[260px] aspect-square rounded-xl overflow-hidden border border-white/15 bg-[#152c4e]">
+            <div className="w-full max-w-[210px] sm:max-w-[260px] aspect-square rounded-xl overflow-hidden border border-white/15 bg-[#152c4e]">
               <img
                 src={saurabhImage}
                 alt="Er. Saurabh Sir"
