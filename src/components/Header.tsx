@@ -7,6 +7,7 @@ const navLinks = [
   { label: "Home", href: "#home" },
   { label: "Courses", href: "#courses" },
   { label: "Results", href: "#results" },
+  { label: "NCERT", href: "/ncert-solutions", isRoute: true },
   { label: "About", href: "#about" },
   { label: "Campus", href: "#campus" },
   { label: "Contact", href: "#contact" },
@@ -45,8 +46,13 @@ const Header = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleClick = (href: string) => {
+  const handleClick = (href: string, isRoute?: boolean) => {
     setMenuOpen(false);
+    if (isRoute) {
+      navigate(href);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     if (location.pathname !== "/") {
       navigate("/");
       setTimeout(() => {
@@ -92,12 +98,14 @@ const Header = () => {
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
           {navLinks.map((link) => {
-            const isActive = activeSection === link.href;
+            const isActive = link.isRoute
+              ? location.pathname === link.href
+              : location.pathname === "/" && activeSection === link.href;
             return (
               <button
                 key={link.label}
                 type="button"
-                onClick={() => handleClick(link.href)}
+                onClick={() => handleClick(link.href, link.isRoute)}
                 className={`text-sm font-medium px-3 py-2 rounded-lg transition-colors duration-150 ${
                   isActive
                     ? "text-primary bg-muted"
@@ -142,9 +150,9 @@ const Header = () => {
             <button
               key={link.label}
               type="button"
-              onClick={() => handleClick(link.href)}
+              onClick={() => handleClick(link.href, link.isRoute)}
               className={`w-full text-left font-medium text-sm py-3 px-4 rounded-lg transition-colors min-h-[44px] ${
-                activeSection === link.href
+                (link.isRoute ? location.pathname === link.href : location.pathname === "/" && activeSection === link.href)
                   ? "bg-muted text-primary"
                   : "text-muted-foreground hover:bg-muted/60 hover:text-foreground"
               }`}

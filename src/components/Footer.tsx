@@ -59,7 +59,7 @@ const Footer = () => {
         { label: "Class 1st – 5th", href: "/courses/primary-school" },
         { label: "Class 6th – 10th & Commerce", href: "/courses/middle-high-school" },
         { label: "NEET, JEE & XI–XII Science", href: "/courses/jee-neet-xi-xii" },
-        { label: "Board Results", href: "#results" },
+        { label: "NCERT Solutions (6–12)", href: "/ncert-solutions" },
       ],
     },
     {

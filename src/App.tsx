@@ -11,6 +11,7 @@ import WhatsAppButton from "./components/WhatsAppButton.tsx";
 // Lazy-loaded routes for instant initial page load and small bundle size
 const Gallery = lazy(() => import("./pages/Gallery.tsx"));
 const AppDownload = lazy(() => import("./pages/AppDownload.tsx"));
+const NcertSolutions = lazy(() => import("./pages/NcertSolutions.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const PrivacyPolicy = lazy(() => import("./components/pages/PrivacyPolicy.tsx"));
 const TermsAndConditions = lazy(() => import("./components/pages/TermsAndConditions.tsx"));
@@ -50,6 +51,7 @@ const App = () => (
               <Route path="/" element={<Index />} />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/download-app" element={<AppDownload />} />
+              <Route path="/ncert-solutions" element={<NcertSolutions />} />
               <Route path="/privacy" element={<PrivacyPolicy />} />
               <Route path="/terms" element={<TermsAndConditions />} />
               <Route path="/courses/primary-school" element={<PrimarySchool />} />
