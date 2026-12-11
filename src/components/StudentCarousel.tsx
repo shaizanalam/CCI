@@ -257,7 +257,7 @@ const StudentCard = ({
           <img
             src={student.image_url}
             alt={student.name}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover object-top"
             loading="lazy"
             decoding="async"
           />
