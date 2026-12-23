@@ -81,7 +81,7 @@ const SiteClosed = ({ initialOpen = false }: SiteClosedProps) => {
                     </h2>
                     <p>
                       Public notice is hereby given that <strong className="text-white font-medium">both the domain name</strong> (
-                      <span className="font-mono text-slate-200">chhattisgarhcoachinginstitute.com</span>) <strong className="text-white font-medium">and the entire source code</strong>, software architecture, UI/UX design, deployment configuration, and digital assets of this web application are <strong className="text-white font-medium">solely owned by and registered in the name of the Developer (Shaizan Alam)</strong>.
+                      <span className="font-mono text-slate-200">chhattisgarhcoachinginstitute.com</span>) <strong className="text-white font-medium">and the entire source code</strong>, software architecture, UI/UX design, deployment configuration, and digital assets of this web application are <strong className="text-white font-medium">solely owned by and registered in the name of the Developer</strong>.
                     </p>
                   </div>
 
@@ -115,7 +115,7 @@ const SiteClosed = ({ initialOpen = false }: SiteClosedProps) => {
           </div>
 
           <p className="mt-6 text-center font-mono text-xs text-slate-500">
-            © 2026 Shaizan Alam · All Domain &amp; Source Code Rights Reserved
+            © 2026 Registered Developer · All Domain &amp; Source Code Rights Reserved
           </p>
         </div>
       </main>
